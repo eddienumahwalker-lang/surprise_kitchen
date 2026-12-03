@@ -11,7 +11,13 @@ var usersRouter = require('./routes/users');
 var app = express();
 
 app.use(cors({
-  origin: ['https://surprise-kitchen.vercel.app/', 'http://localhost:5173']
+  origin: [
+    'https://surprise-kitchen.vercel.app',
+    'http://localhost:5173'
+  ],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type'],
+  optionsSuccessStatus: 204
 }));
 
 // view engine setup
