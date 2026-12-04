@@ -29,7 +29,7 @@ router.post('/api/reservations', function(req, res) {
 });
 
 /* GET all reservations */
-router.get('/api/reservations', function(req, res) {
+router.post('/api/reservations', function(req, res) {
   res.json(reservations);
 });
 
