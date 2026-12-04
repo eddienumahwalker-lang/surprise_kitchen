@@ -3,13 +3,16 @@ import heroImg from "./assets/jollof-hero.png";
 import fufuImg from "./assets/fufu-hero.png";
 import soupImg from "./assets/soup-hero.png";
 
+const API_URL = "https://surprise-kitchen.onrender.com/api/reservations";
+const INITIAL_FORM = {
+  name: "",
+  people: "",
+  date: "2026-11-23T20:00",
+  message: "",
+};
+
 export default function App() {
-  const [formData, setFormData] = useState({
-    name: "",
-    people: "",
-    date: "2026-11-23T20:00",
-    message: "",
-  });
+  const [formData, setFormData] = useState(INITIAL_FORM);
   const [statusMessage, setStatusMessage] = useState("");
 
   function handleChange(e) {
@@ -22,7 +25,7 @@ export default function App() {
     setStatusMessage("Sending...");
 
     try {
-      const response = await fetch(" https://surprise-kitchen.onrender.com", {
+      const response = await fetch(API_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -36,10 +39,10 @@ export default function App() {
         throw new Error(data.message || "Failed to send message");
       }
 
-      setStatusMessage(data.message);
-      setFormData({ name: "", people: "", date: "2026-11-23T20:00", message: "" });
-    } catch {
-      setStatusMessage("Could not reach Express on port 3000.");
+      setStatusMessage(data.message || "Reservation sent successfully!");
+      setFormData(INITIAL_FORM);
+    } catch (err) {
+      setStatusMessage(err.message || "Could not send reservation. Please try again.");
     }
   }
 
@@ -71,14 +74,14 @@ export default function App() {
         id="home"
       >
         <img
-  className="w3-image"
-  src={heroImg}
-  alt="Screenshot jollof rice"
-  width="1600"
-  height="800"
-/>
+          className="w3-image"
+          src={heroImg}
+          alt="Jollof rice"
+          width="1600"
+          height="800"
+        />
         <div className="w3-display-bottomleft w3-padding-large w3-opacity">
-          <h1 className="w3-xxlarge w3-text-white">Taste The Difference Experence The Love</h1>
+          <h1 className="w3-xxlarge w3-text-white">Taste The Difference Experience The Love</h1>
         </div>
       </header>
 
@@ -88,12 +91,12 @@ export default function App() {
         <div className="w3-row w3-padding-64" id="about">
           <div className="w3-col m6 w3-padding-large w3-hide-small">
             <img
-  src={fufuImg}
-  className="w3-round w3-image w3-opacity-min"
-  alt="Fufu"
-  width="600"
-  height="750"
-/>
+              src={fufuImg}
+              className="w3-round w3-image w3-opacity-min"
+              alt="Fufu"
+              width="600"
+              height="750"
+            />
           </div>
 
           <div className="w3-col m6 w3-padding-large w3-text-orange">
@@ -101,12 +104,12 @@ export default function App() {
             <br />
             <h5 className="w3-center w3-text-black">Tradition African . Liberian . Intercontinental Cuisine since 2020</h5>
             <p className="w3-large w3-text-black">
-             Surprise's Kitchen was Founded in London, United Kingdom, by Ms. Surprise Walker, 
-              our catering business was established out of a deep passion for cooking, 
+              Surprise's Kitchen was Founded in London, United Kingdom, by Ms. Surprise Walker,
+              our catering business was established out of a deep passion for cooking,
               hospitality, and bringing people together through great food. <span className="w3-tag w3-light-grey">seasonal</span> ingredients.
             </p>
             <p className="w3-large w3-text-black">
-              Our mission is to bring people together through delicious food, 
+              Our mission is to bring people together through delicious food,
               unforgettable flavours, and memorable dining experiences.
             </p>
           </div>
@@ -140,12 +143,12 @@ export default function App() {
           </div>
 
           <div className="w3-col l6 w3-padding-large">
-           <img
-  src={soupImg}
-  className="w3-round w3-image w3-opacity-min"
-  alt="Soup"
-  style={{ width: "100%" }}
-/>
+            <img
+              src={soupImg}
+              className="w3-round w3-image w3-opacity-min"
+              alt="Soup"
+              style={{ width: "100%" }}
+            />
           </div>
         </div>
 
@@ -224,7 +227,7 @@ export default function App() {
         <p>
           Created by Eddie Numah Walker A.K.A Software Doctor{" "}
           <a
-            href="https://github.com/eddienumahwalker-lang "
+            href="https://github.com/eddienumahwalker-lang"
             title="Software Doctor"
             target="_blank"
             rel="noreferrer"
