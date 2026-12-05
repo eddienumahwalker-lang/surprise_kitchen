@@ -9,7 +9,7 @@ router.get('/', function(req, res, next) {
 });
 
 /* POST reservation/contact message from React */
-router.post('/api/reservations', function(req, res) {
+router.post('/reservations', function(req, res) {
   const reservation = {
     id: Date.now(),
     name: req.body.name,
@@ -29,7 +29,7 @@ router.post('/api/reservations', function(req, res) {
 });
 
 /* GET all reservations */
-router.post('/api/reservations', function(req, res) {
+router.get('/reservations', function(req, res) {
   res.json(reservations);
 });
 

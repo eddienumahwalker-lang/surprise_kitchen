@@ -33,13 +33,19 @@ export default function App() {
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to send message");
+      const rawText = await response.text();
+      let data = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        data = {};
       }
 
-      setStatusMessage(data.message || "Reservation sent successfully!");
+      if (!response.ok) {
+        throw new Error(data.message || `Server error (${response.status})`);
+      }
+
+      setStatusMessage(data.message || "Reservation received by Express backend!");
       setFormData(INITIAL_FORM);
     } catch (err) {
       setStatusMessage(err.message || "Could not send reservation. Please try again.");
